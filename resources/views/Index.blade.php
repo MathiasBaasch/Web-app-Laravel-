@@ -17,7 +17,7 @@
             <a href="{{ route('beer.index') }}">All beers</a>
             <a href="{{ route('beer.create') }}">New beer</a>
             <a href="{{ route('beer.mybeers') }}">My beers</a>
-            <a href="Login.html">
+            <a href="{{ route('beer.login') }}">
                 <button>Sign in</button>
             </a>
         </ul>

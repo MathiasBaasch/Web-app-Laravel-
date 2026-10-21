@@ -9,3 +9,5 @@ Route::get('/create',[BeerController::class, 'create'])->name('beer.create');
 
 Route::get('/mybeers',[BeerController::class, 'mybeers'])->name('beer.mybeers');
 
+Route::get('/login',[BeerController::class, 'login'])->name('beer.login');
+

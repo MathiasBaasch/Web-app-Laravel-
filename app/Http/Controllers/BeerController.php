@@ -21,4 +21,9 @@ class BeerController extends Controller
     {
         return view('MyBeers');
     }
+
+    public function login()
+    {
+        return view('Login');
+    }
 }
