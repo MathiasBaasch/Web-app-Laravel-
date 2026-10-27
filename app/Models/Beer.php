@@ -17,5 +17,8 @@ class Beer extends Model
         'country',
         'type',
         'pitching_type',
+        'image_path',
     ];
+
+    public $timestamps = false;
 }

@@ -22,15 +22,16 @@
         </ul>
     </nav>
     <p>Add a review to the collection</p>
-    <form id="createForm">
+    <form method="POST" action="{{ route('beer.store') }}" enctype="multipart/form-data" >
+        @csrf
         <label for="name">Beer name:</label>
-        <input type="text" id="name" name="name">
+        <input type="text" id="name" name="name" req>
 
-        <label for="rating">Rating:</label>
-        <input type="number" id="rating" name="rating" min="1" max="5">
+        <label for="average_rating">Rating (0-5):</label>
+        <input type="number" id="average_rating" name="average_rating" min="1" max="5">
 
-        <label for="alcohol">Alcohol percentage:</label>
-        <input type="number" id="alcohol" name="alcohol" step="0.1">
+        <label for="alc_percent">Alcohol percentage:</label>
+        <input type="number" id="alc_percent" name="alc_percent" step="0.1">
 
         <label for="country">Country:</label>
         <input type="text" id="country" name="country">
@@ -45,63 +46,19 @@
             <option value="Other">Other</option>
         </select>
 
-        <label for="pitching">Pitching type:</label>
-        <select name="pitching" id="pitching">
-            <option value="Bottomfermented">Bottom-fermented</option>
-            <option value="Topfermented">Top-fermented</option>
-            <option value="Spontaneouslyfermented">Spontaneously-fermented</option>
+        <label for="pitching_type">Pitching type:</label>
+        <select name="pitching_type" id="pitching_type">
+            <option value="Bottomfermented">Bottomfermented</option>
+            <option value="Topfermented">Topfermented</option>
+            <option value="Spontaneouslyfermented">Spontaneouslyfermented</option>
         </select>
+        
+        <label for="image">Beer image:</label>
+        <input type="file" id="image" name="image" accept="image/*">
 
         <button type="submit">Add beer</button>
 
         <div id="error"></div>
-
-        <br><br>
-        <p>Beers you have reviewed</p>
-
-    <table id="table">
-        <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>Your rating</th>
-                    <th>Alc. percent</th>
-                    <th>Country</th>
-                    <th>Type</th>
-                    <th>Pitching type</th>
-                </tr>
-        </thead>
-       
-        <tbody>
-            <tr>
-            <td>Grøn Tuborg</td>
-            <td>5</td>
-            <td>4.6</td>
-            <td>Denmark</td>
-            <td>Pilsner</td>
-            <td>Bottom-fermented</td>
-            <td>
-                <a href="Edit.Html">
-                    <button>Edit</button>
-                </a>
-            
-                <button>Delete</button>
-            </td>
-        </tr>
-
-        <tr>
-            <td>Guinness</td>
-            <td>1</td>
-            <td>4.2</td>
-            <td>Ireland</td>
-            <td>Stout</td>
-            <td>Top-fermented</td>
-            <Td>
-                <button>Edit</button>
-                <button>Delete</button>
-            </Td>
-        </tr>
-        </tbody>
-    </table>
     </form>
     <footer>
         Beer base

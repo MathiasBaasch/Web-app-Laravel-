@@ -10,7 +10,7 @@
 <body>
     <header id="topmenu">
         <h1>Welcome to Beer Base</h1>
-        
+
     </header>
     <nav id="mainmenu">
         <ul>
@@ -23,6 +23,29 @@
         </ul>
     </nav>
     <p>Information for the selected beer</p>
+    <h2>{{ $beer->name }}</h2>
+    <p>Average rating: {{ $beer->average_rating }}</p>
+    <p>Alcohol percent: {{ $beer->alc_percent }}%</p>
+    <p>Country: {{ $beer->country }}</p>
+    <p>Type: {{ $beer->type }}</p>
+    <p>Pitching type: {{  $beer->pitching_type }}</p>
+
+    @if ($beer->image_path)
+        <img
+            src="{{ asset('storage/' . $beer->image_path) }}"
+            alt="{{ $beer->name }}"
+            style="max-width: 400px"
+            >
+    @endif
+
+    <form method="POST" action="{{ route('beer.destroy', $beer->id) }}">
+        @csrf
+        @method('DELETE')
+        <button type="submit" onclick="return confirm('Are you sure you want to delete this beer?')">Delete beer</button>
+    </form>
+
+    <a href="{{ route('beer.index') }}">All beers</a>
+
     <footer>
         Beer base
     </footer>

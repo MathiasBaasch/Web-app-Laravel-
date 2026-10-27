@@ -36,32 +36,22 @@
         </thead>
        
         <tbody>
-            <tr>
-            <td>Grøn Tuborg</td>
-            <td>5</td>
-            <td>4.6</td>
-            <td>Denmark</td>
-            <td>Pilsner</td>
-            <td>Bottom-fermented</td>
-            <td>
-                <button>Show</button>
-            </td>
-        </tr>
-
-        <tr>
-            <td>Guinness</td>
-            <td>1</td>
-            <td>4.2</td>
-            <td>Ireland</td>
-            <td>Stout</td>
-            <td>Top-fermented</td>
-            <Td>
-                <button>Show</button>
-            </Td>
-        </tr>
+            @foreach ($beers as $beer)
+                <tr>
+                    <td>{{ $beer->name }}</td>
+                    <td>{{ $beer->average_rating}}</td>
+                    <td>{{ $beer->alc_percent}}</td>
+                    <td>{{ $beer->country}}</td>
+                    <td>{{ $beer->type}}</td>
+                    <td>{{ $beer->pitching_type}}</td>
+                    <td>
+                         <a href="{{ route('beer.show', $beer->id) }}">
+                            <button>Show</button>
+                         </a>
+                    </td>
+                </tr>
+            @endforeach
         </tbody>
-        
-        
     </table>
 
     <footer>

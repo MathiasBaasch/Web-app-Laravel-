@@ -3,13 +3,63 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Beer;
+use Illuminate\Support\Facades\Storage;
 
 class BeerController extends Controller
 {
     //
     public function index()
     {
-        return view('Index');
+        $beers = Beer::all();
+
+        return view('Index', ['beers' => $beers]);
+    }
+
+    public function show(Beer $beer)
+    {
+        return view('Show', compact('beer'));
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'average_rating' => 'nullable|numeric|min:0|max:5',
+            'alc_percent' => 'required|numeric|min:0|max:100',
+            'country' => 'required|string|max:255',
+            'type' => 'required|in:Pilsner,Lager,IPA,Stout,Ale,Other',
+            'pitching_type' => 'required|in:Bottomfermented,Topfermented,Spontaneouslyfermented',
+            'image' => 'nullable|image',
+        ]);
+
+        //laver den nye øl 
+        $beer = new Beer();
+
+        $beer->name = $request->name;
+        $beer->average_rating = $request->average_rating;
+        $beer->alc_percent = $request->alc_percent;
+        $beer->country = $request->country;
+        $beer->type = $request->type;
+        $beer->pitching_type = $request->pitching_type;
+
+        if ($request->hasFile('image'))
+            {
+                $beer->image_path = $request->file('image')->store('beers', 'public');
+            }
+
+        $beer->save();
+
+        return redirect()->route('beer.index');
+    }
+
+    public function destroy($id)
+    {
+        $beer = Beer::findOrFail($id);
+
+        $beer->delete();
+
+        return redirect()->route('beer.index');
     }
 
     public function create()
