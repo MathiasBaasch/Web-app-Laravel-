@@ -34,7 +34,7 @@ body{
 body > p{
     margin: 30px 40px 15px;
     font-size: 20;
-    
+
 }
 
 #error{
@@ -65,7 +65,7 @@ td button{
     cursor: pointer;
 }
 
-.deleteButton{
+#deleteButton{
     background-color: red;
     color: black    ;
 }
@@ -88,4 +88,31 @@ footer{
     text-align: center;
     min-height: 30px;
     padding: 15px;
+}
+
+.beer-details{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    margin: 30px;
+}
+
+.beer-info
+{
+    flex: 1;
+}
+
+.beer-image
+{
+    flex: 1;
+    text-align: right;
+}
+
+.beer-image img
+{
+    max-width: 400px;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
 }

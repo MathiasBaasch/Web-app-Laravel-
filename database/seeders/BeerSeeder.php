@@ -21,6 +21,7 @@ class BeerSeeder extends Seeder
             'country' => 'Denmark',
             'type' => 'Pilsner',
             'pitching_type' => 'Bottomfermented',
+            'image_path' => 'beers/groen-tuborg.jpg',
         ]);
 
         Beer::create([
@@ -30,6 +31,7 @@ class BeerSeeder extends Seeder
             'country' => 'Denmark',
             'type' => 'Pilsner',
             'pitching_type' => 'Bottomfermented',
+            'image_path' => 'beers/carlsberg-nordic-pilsner.jpg',
         ]);
 
         Beer::create([
@@ -39,6 +41,17 @@ class BeerSeeder extends Seeder
             'country' => 'Ireland',
             'type' => 'Stout',
             'pitching_type' => 'Topfermented',
+            'image_path' => 'beers/guinness.jpg',
+        ]);
+
+        Beer::create([
+           'name' => 'Thisted Bryghus Christmas Ale',
+           'average_rating' => 2,
+           'alc_percent' => 5.5,
+           'country' => 'Denmark',
+           'type' => 'Ale',
+           'pitching_type' => 'Topfermented',
+           'image_path' => 'beers/jule-oel.jpg',
         ]);
     }
 }
