@@ -10,16 +10,26 @@
 <body>
     <header id="topmenu">
         <h1>Welcome to Beer Base</h1>
-
+        @auth
+            <p>Hello, {{ auth()->user()->name }}</p>
+        @endauth
     </header>
     <nav id="mainmenu">
         <ul>
             <a href="{{ route('beer.index') }}">All beers</a>
             <a href="{{ route('beer.create') }}">New beer</a>
             <a href="{{ route('beer.mybeers') }}">My beers</a>
-            <a href="{{ route('beer.login') }}">
-                <button>Sign in</button>
-            </a>
+            @guest
+                <a href="{{ route('login') }}">
+                    <button>Sign in</button>
+                </a>
+            @endguest
+            @auth
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit">Log out</button>
+                </form>
+            @endauth
         </ul>
     </nav>
     <div class="beer-details">
@@ -35,11 +45,13 @@
             <br>
             <br>
             <br>
-            <form method="POST" action="{{ route('beer.destroy', $beer->id) }}">
-                @csrf
-                @method('DELETE')
-                <button id="deleteButton" type="submit" onclick="return confirm('Are you sure you want to delete this beer?')">Delete beer</button>
-            </form>
+            @auth
+                <form method="POST" action="{{ route('beer.destroy', $beer->id) }}">
+                    @csrf
+                    @method('DELETE')
+                    <button id="deleteButton" type="submit" onclick="return confirm('Are you sure you want to delete this beer?')">Delete beer</button>
+                </form>
+            @endauth
             <br>
             <button>
                 <a href="{{ route('beer.index') }}">All beers</a>
@@ -55,14 +67,6 @@
             @endif
         </div>
     </div>
-
-    <form method="POST" action="{{ route('beer.destroy', $beer->id) }}">
-        @csrf
-        @method('DELETE')
-        <button type="submit" onclick="return confirm('Are you sure you want to delete this beer?')">Delete beer</button>
-    </form>
-
-    <a href="{{ route('beer.index') }}">All beers</a>
 
     <footer>
         Beer base

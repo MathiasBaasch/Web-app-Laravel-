@@ -33,7 +33,7 @@ class BeerController extends Controller
             'image' => 'nullable|image',
         ]);
 
-        //laver den nye øl 
+        //laver den nye øl
         $beer = new Beer();
 
         $beer->name = $request->name;
@@ -72,7 +72,7 @@ class BeerController extends Controller
         return view('MyBeers');
     }
 
-    public function login()
+    public function loginPage()
     {
         return view('Login');
     }

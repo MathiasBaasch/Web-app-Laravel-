@@ -2,19 +2,32 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BeerController; //siger hvilket namespace den skal bruge
+use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\LoginController;
 
 Route::get('/',[BeerController::class, 'index'])->name('beer.index');
 
-Route::get('/create',[BeerController::class, 'create'])->name('beer.create');
+Route::get('/create',[BeerController::class, 'create'])->name('beer.create')->middleware('auth');
 
-Route::get('/mybeers',[BeerController::class, 'mybeers'])->name('beer.mybeers');
-
-Route::get('/login',[BeerController::class, 'login'])->name('beer.login');
+Route::get('/mybeers',[BeerController::class, 'mybeers'])->name('beer.mybeers')->middleware('auth');
 
 Route::get('/beer/{beer}', [BeerController::class, 'show'])->name('beer.show');
 
-Route::post('/beer', [BeerController::class, 'store'])->name('beer.store');
+Route::post('/beer', [BeerController::class, 'store'])->name('beer.store')->middleware('auth');
 
-Route::delete('/beer/{beer}', [BeerController::class, 'destroy'])->name('beer.destroy');
+Route::delete('/beer/{beer}', [BeerController::class, 'destroy'])->name('beer.destroy')->middleware('auth');
 
 Route::get('/beer/{beer}/image', [BeerController::class, 'image'])->name('beer.image');
+
+//registration
+Route::get('/register',[RegisterController::class, 'create'])->name('register.create')->middleware('guest');
+
+Route::post('/register',[RegisterController::class, 'store'])->name('register.store')->middleware('guest');
+
+//login
+Route::get('/login',[LoginController::class, 'create'])->name('login')->middleware('guest');
+
+Route::post('/login',[LoginController::class, 'store'])->name('login.store')->middleware('guest');
+
+//logout
+Route::post('/logout',[LoginController::class, 'destroy'])->name('logout')->middleware('auth');
