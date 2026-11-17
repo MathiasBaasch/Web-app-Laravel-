@@ -13,12 +13,12 @@ class BeerController extends Controller
     {
         $beers = Beer::all();
 
-        return view('Index', ['beers' => $beers]);
+        return view('beers.Index', ['beers' => $beers]);
     }
 
     public function show(Beer $beer)
     {
-        return view('Show', compact('beer'));
+        return view('beers.Show', compact('beer'));
     }
 
     public function store(Request $request)
@@ -44,9 +44,9 @@ class BeerController extends Controller
         $beer->pitching_type = $request->pitching_type;
 
         if ($request->hasFile('image'))
-            {
-                $beer->image_path = $request->file('image')->store('beers', 'public');
-            }
+        {
+            $beer->image_path = $request->file('image')->store('beers', 'public');
+        }
 
         $beer->save();
 
@@ -64,16 +64,16 @@ class BeerController extends Controller
 
     public function create()
     {
-        return view('Create');
+        return view('beers.Create');
     }
 
     public function mybeers()
     {
-        return view('MyBeers');
+        return view('beers.MyBeers');
     }
 
     public function loginPage()
     {
-        return view('Login');
+        return view('beers.Login');
     }
 }
