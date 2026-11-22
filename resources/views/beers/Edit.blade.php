@@ -1,35 +1,28 @@
 <x-Layout title="Edit Beer">
 
     <h2>Edit beer</h2>
-    <form>
+    <form method="POST" action="{{ route('beer.update', $beer->id) }}">
+        @csrf
+        @method('PUT')
+
         <label for="name">Beer name:</label>
-        <input type="text" id="name" name="name" value="Grøn Tuborg">
+        <input type="text" id="name" name="name" value="{{ old('name', $beer->name) }}">
 
-        <label for="rating">Rating:</label>
-        <input type="number" id="rating" name="rating" min="1" max="5" value="5">
+        <label for="average_rating">Rating:</label>
+        <input type="number" id="average_rating" name="average_rating" min="1" max="5" value="{{ old('rating', $beer->average_rating) }}">
 
-        <label for="alcohol">Alcohol percentage:</label>
-        <input type="number" id="alcohol" name="alcohol" step="0.1" value="4.6">
+        <label for="alc_percent">Alcohol percentage:</label>
+        <input type="number" id="alc_percent" name="alc_percent" step="0.1" value="{{ old('alc_percent', $beer->alc_percent) }}">
 
         <label for="country">Country:</label>
-        <input type="text" id="country" name="country" value="Denmark">
+        <input type="text" id="country" name="country" value="{{ old('country', $beer->country) }}">
 
         <label for="type">Beer type:</label>
-        <select name="type" id="type">
-            <option value="pilsner" selected>Pilsner</option>
-            <option value="lager">Lager</option>
-            <option value="ipa">IPA</option>
-            <option value="stout">Stout</option>
-            <option value="ale">Ale</option>
-            <option value="other">Other</option>
-        </select>
+        <input type="text" id="type" name="type" value="{{ old('type', $beer->type) }}">
 
         <label for="pitching">Pitching type:</label>
-        <select name="pitching" id="pitching">
-            <option value="bottomfermented" selected>Bottom-fermented</option>
-            <option value="topfermented">Top-fermented</option>
-            <option value="spontaneouslyfermented">Spontaneously-fermented</option>
-        </select>
+        <input type="text" id="pitching_type" name="pitching_type" value="{{ old('pitching_type', $beer->pitching_type) }}">
+
         <button type="submit">Save changes</button>
     </form>
 </x-Layout>

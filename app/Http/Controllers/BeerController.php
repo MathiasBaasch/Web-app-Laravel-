@@ -69,11 +69,44 @@ class BeerController extends Controller
 
     public function mybeers()
     {
-        return view('beers.MyBeers');
+        $beers = Beer::all();
+
+        return view('beers.MyBeers', compact('beers'));
+    }
+
+    public function edit(Beer $beer)
+    {
+        return view('beers.Edit', compact('beer'));
+    }
+
+    public function update(Request $request, Beer $beer)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'average_rating' => 'nullable|numeric|min:0|max:5',
+            'alc_percent' => 'required|numeric|min:0|max:100',
+            'country' => 'required|string|max:255',
+            'type' => 'required|in:Pilsner,Lager,IPA,Stout,Ale,Other',
+            'pitching_type' => 'required|in:Bottomfermented,Topfermented,Spontaneouslyfermented',
+        ]);
+
+        $beer->update($request->all());
+        return redirect()->route('beer.index')->with('success', 'Beer updated successfully');
     }
 
     public function loginPage()
     {
         return view('beers.Login');
+    }
+
+    public function list()
+    {
+        $beers = Beer::all();
+        return view('beers.List', compact('beers'));
+    }
+
+    public function json()
+    {
+        return Beer::all();
     }
 }

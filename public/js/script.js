@@ -11,7 +11,7 @@ const alcPercent = document.getElementById("alcohol");
 const country = document.getElementById("country");
 const type = document.getElementById("type");
 const pitching = document.getElementById("pitching");
-    
+
 
 const errorElement = document.getElementById("error");
 
@@ -91,7 +91,63 @@ function addBeerToTable(newBeer){
 
     deleteButton.addEventListener("click", () => {
         row.remove();
-    }); 
+    });
 
     editdelelteCell.appendChild(deleteButton);
 }
+
+function loadBeers(){
+    fetch('/beers/list')
+        .then(response => response.text())
+        .then(html => {
+            document.getElementById('beerList').innerHTML = html;
+        });
+}
+
+document.getElementById('reloadBeers').addEventListener('click', loadBeers);
+
+function loadBeersJson() {
+    fetch('/beers/json')
+        .then(response => response.json())
+        .then(beers => {
+            let table = `<table>
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th>Avg. rating</th>
+                                            <th>Alc. percent</th>
+                                            <th>Country</th>
+                                            <th>Type</th>
+                                            <th>Pitching type</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                `;
+                                beers.forEach(beer => {
+                                table += `
+                                    <tr>
+                                        <td>${beer.name}</td>
+                                        <td>${beer.average_rating}</td>
+                                        <td>${beer.alc_percent}</td>
+                                        <td>${beer.country}</td>
+                                        <td>${beer.type}</td>
+                                        <td>${beer.pitching_type}</td>
+                                        <td>
+                                            <a href="/beer/${beer.id}">
+                                                <button>Show</button>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                   `;
+                                });
+
+                                table += `
+                                    </tbody>
+                                </table>
+                                `;
+
+                                document.getElementById('jsonBeerList').innerHTML = table;
+                            });
+}
+
+document.getElementById('reloadJsonBeers').addEventListener('click', loadBeersJson);

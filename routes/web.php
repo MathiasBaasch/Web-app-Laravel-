@@ -19,6 +19,11 @@ Route::delete('/beer/{beer}', [BeerController::class, 'destroy'])->name('beer.de
 
 Route::get('/beer/{beer}/image', [BeerController::class, 'image'])->name('beer.image');
 
+//edit
+Route::get('beer/{beer}/edit', [BeerController::class, 'edit'])->name('beer.edit')->middleware('auth');
+
+Route::put('beer/{beer}', [BeerController::class, 'update'])->name('beer.update')->middleware('auth');
+
 //registration
 Route::get('/register',[RegisterController::class, 'create'])->name('register.create')->middleware('guest');
 
@@ -31,3 +36,9 @@ Route::post('/login',[LoginController::class, 'store'])->name('login.store')->mi
 
 //logout
 Route::post('/logout',[LoginController::class, 'destroy'])->name('logout')->middleware('auth');
+
+
+
+Route::get('/beers/list',[BeerController::class, 'list'])->name('beer.list');
+
+Route::get('/beers/json',[BeerController::class, 'json'])->name('beer.json');
