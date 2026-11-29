@@ -1,6 +1,6 @@
 <x-Layout title="New Beer">
     <p>Add a review to the collection</p>
-    <form method="POST" action="{{ route('beer.store') }}" enctype="multipart/form-data" >
+    <form id="createBeerForm" enctype="multipart/form-data" >
         @csrf
         <label for="name">Beer name:</label>
         <input type="text" id="name" name="name">
@@ -37,5 +37,6 @@
         <button type="submit">Add beer</button>
 
         <div id="error"></div>
+        <div id="success"></div>
     </form>
 </x-Layout>

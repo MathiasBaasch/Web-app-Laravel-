@@ -38,7 +38,9 @@ Route::post('/login',[LoginController::class, 'store'])->name('login.store')->mi
 Route::post('/logout',[LoginController::class, 'destroy'])->name('logout')->middleware('auth');
 
 
-
+//ajax
 Route::get('/beers/list',[BeerController::class, 'list'])->name('beer.list');
 
-Route::get('/beers/json',[BeerController::class, 'json'])->name('beer.json');
+Route::get('/beers',[BeerController::class, 'indexJson']);
+
+Route::post('/beers',[BeerController::class, 'storeJson'])->name('beers.store');

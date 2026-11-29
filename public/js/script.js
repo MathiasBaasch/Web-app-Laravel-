@@ -1,3 +1,4 @@
+/*
 //create
 let beer = [];
 
@@ -105,9 +106,11 @@ function loadBeers(){
 }
 
 document.getElementById('reloadBeers').addEventListener('click', loadBeers);
+*/
+
 
 function loadBeersJson() {
-    fetch('/beers/json')
+    fetch('/beers')
         .then(response => response.json())
         .then(beers => {
             let table = `<table>
@@ -150,4 +153,50 @@ function loadBeersJson() {
                             });
 }
 
-document.getElementById('reloadJsonBeers').addEventListener('click', loadBeersJson);
+const reloadJsonBeers = document.getElementById("reloadJsonBeers");
+
+if (reloadJsonBeers){
+    reloadJsonBeers.addEventListener("click", loadBeersJson);
+}
+
+if (document.getElementById("jsonBeerList")) {
+    loadBeersJson();
+}
+
+const createForm = document.getElementById("createBeerForm");
+const errorElement = document.getElementById("error");
+
+if(createForm)
+{
+    createForm.addEventListener("submit", (e) => {
+
+        e.preventDefault();
+
+        const formData = new FormData(createForm);
+
+        fetch('/beers', {
+            method: 'POST',
+            headers: {
+                'Accept': 'application/json'
+            },
+            body: formData
+
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.errors) {
+                    errorElement.innerText = Object.values(data.errors).flat().join(", ");
+                    return;
+                }
+
+                document.getElementById('success').innerText = data.message;
+
+                errorElement.innerText = "";
+                createForm.reset();
+
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+    });
+}

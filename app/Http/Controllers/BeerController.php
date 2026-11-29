@@ -105,8 +105,44 @@ class BeerController extends Controller
         return view('beers.List', compact('beers'));
     }
 
-    public function json()
+    public function indexJson()
     {
         return Beer::all();
+    }
+
+    public function storeJson(Request $request)
+    {
+         $request->validate([
+            'name' => 'required|string|max:255',
+            'average_rating' => 'nullable|numeric|min:0|max:5',
+            'alc_percent' => 'required|numeric|min:0|max:100',
+            'country' => 'required|string|max:255',
+            'type' => 'required|in:Pilsner,Lager,IPA,Stout,Ale,Other',
+            'pitching_type' => 'required|in:Bottomfermented,Topfermented,Spontaneouslyfermented',
+            'image' => 'nullable|image',
+        ]);
+
+        //laver den nye øl
+        $beer = new Beer();
+
+        $beer->name = $request->name;
+        $beer->average_rating = $request->average_rating;
+        $beer->alc_percent = $request->alc_percent;
+        $beer->country = $request->country;
+        $beer->type = $request->type;
+        $beer->pitching_type = $request->pitching_type;
+
+        if ($request->hasFile('image'))
+        {
+            $beer->image_path = $request->file('image')->store('beers', 'public');
+        }
+
+        $beer->save();
+
+        return response()->json([
+            'message' => 'Successfully created beer!',
+            'beer' => $beer
+        ], 201);
+
     }
 }
