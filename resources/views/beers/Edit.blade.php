@@ -1,9 +1,12 @@
 <x-Layout title="Edit Beer">
 
     <h2>Edit beer</h2>
-    <form method="POST" action="{{ route('beer.update', $beer->id) }}">
+
+    <div id="error"></div>
+    <div id="success"></div>
+
+    <form id="updateBeerForm">
         @csrf
-        @method('PUT')
 
         <label for="name">Beer name:</label>
         <input type="text" id="name" name="name" value="{{ old('name', $beer->name) }}">
@@ -25,4 +28,7 @@
 
         <button type="submit">Save changes</button>
     </form>
+
+    <div id="beerId" data-beer-id="{{ $beerId }}"></div>
+
 </x-Layout>

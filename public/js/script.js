@@ -113,35 +113,34 @@ function loadBeersJson() {
     fetch('/beers')
         .then(response => response.json())
         .then(beers => {
-            let table = `<table>
-                                    <thead>
-                                        <tr>
-                                            <th>Name</th>
-                                            <th>Avg. rating</th>
-                                            <th>Alc. percent</th>
-                                            <th>Country</th>
-                                            <th>Type</th>
-                                            <th>Pitching type</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                `;
-                                beers.forEach(beer => {
-                                table += `
-                                    <tr>
-                                        <td>${beer.name}</td>
-                                        <td>${beer.average_rating}</td>
-                                        <td>${beer.alc_percent}</td>
-                                        <td>${beer.country}</td>
-                                        <td>${beer.type}</td>
-                                        <td>${beer.pitching_type}</td>
-                                        <td>
-                                            <a href="/beer/${beer.id}">
-                                                <button>Show</button>
-                                            </a>
-                                        </td>
-                                    </tr>
-                                   `;
+            let table =
+                `<table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Avg. rating</th>
+                            <th>Alc. percent</th>
+                            <th>Country</th>
+                            <th>Type</th>
+                            <th>Pitching type</th>
+                        </tr>
+                    </thead>
+                    <tbody>`;
+                        beers.forEach(beer => {
+                            table += `
+                                <tr>
+                                    <td>${beer.name}</td>
+                                    <td>${beer.average_rating}</td>
+                                    <td>${beer.alc_percent}</td>
+                                    <td>${beer.country}</td>
+                                    <td>${beer.type}</td>
+                                    <td>${beer.pitching_type}</td>
+                                    <td>
+                                        <a href="/beer/${beer.id}">
+                                            <button>Show</button>
+                                        </a>
+                                    </td>
+                                </tr>`;
                                 });
 
                                 table += `
@@ -199,4 +198,94 @@ if(createForm)
                 console.error('Error:', error);
             });
     });
+}
+
+const beerInfo = document.getElementById("beerInfo");
+
+if (beerInfo){
+    const beerId = beerInfo.dataset.beerId;
+
+    fetch(`/beers/${beerId}`)
+        .then(response => response.json())
+        .then(beer => {
+            beerInfo.innerHTML = `
+                <h2>${beer.name}</h2>
+                <p>Average rating: ${beer.average_rating}</p>
+                <p>Alcohol percent: ${beer.alc_percent}%</p>
+                <p>Country: ${beer.country}</p>
+                <p>Type: ${beer.type}</p>
+                <p>Pitching type: ${beer.pitching_type}</p>
+            `;
+
+            if (beer.image_path){
+                document.getElementById("beerImage").innerHTML = `
+                    <img src="/storage/${beer.image_path}" alt="${beer.name}">
+                `;
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            beerInfo.innerText = "Could not load beer"
+        });
+}
+
+const updateBeerForm =document.getElementById("updateBeerForm");
+
+if (updateBeerForm){
+    updateBeerForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const beerId = document.getElementById("beerId").dataset.beerId;
+        const formData = new FormData(updateBeerForm);
+
+        const beerData = Object.fromEntries(formData.entries());
+
+        fetch(`/beers/${beerId}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'X-CSRF-Token': document.querySelector('input[name="_token"]').value
+            },
+            body: JSON.stringify(beerData)
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.errors){
+                    document.getElementById("error").innerText =
+                        Object.values(data.errors).flat().join(", ");
+                    return;
+                }
+
+                document.getElementById("error").innerText = "";
+                document.getElementById("success").innerText = data.message;
+            })
+            .catch(error => console.error('Error:', error));
+    });
+}
+
+const deleteBeerButton = document.getElementById("deleteBeer");
+
+if (deleteBeerButton) {
+    deleteBeerButton.addEventListener("click", () => {
+        const beerId = document.getElementById("beerInfo").dataset.beerId;
+
+        if (!confirm("are you sure you want to delete this beer?")) {
+            return;
+        }
+
+        fetch(`/beers/${beerId}`, {
+            method: 'DELETE',
+            headers: {
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('input[name="_token"]')?.value
+            }
+        })
+            .then(response => response.json())
+            .then(data => {
+                alert(data.message);
+                window.location.href = '/';
+            })
+            .catch(error => console.error('Error:', error));
+    })
 }

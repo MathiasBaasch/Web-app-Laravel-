@@ -18,7 +18,7 @@ class BeerController extends Controller
 
     public function show(Beer $beer)
     {
-        return view('beers.Show', compact('beer'));
+        return view('beers.Show', ['beerId' => $beer->id]);
     }
 
     public function store(Request $request)
@@ -76,7 +76,7 @@ class BeerController extends Controller
 
     public function edit(Beer $beer)
     {
-        return view('beers.Edit', compact('beer'));
+        return view('beers.Edit', ['beer' => $beer, 'beerId' => $beer->id]);
     }
 
     public function update(Request $request, Beer $beer)
@@ -143,6 +143,44 @@ class BeerController extends Controller
             'message' => 'Successfully created beer!',
             'beer' => $beer
         ], 201);
-
     }
+
+    public function showJson(Beer $beer)
+    {
+        return response()->json($beer);
+    }
+
+    public function editJson(Beer $beer)
+    {
+        return view('beers.Edit', ['beerId' => $beer->id]);
+    }
+
+    public function updateJson(Request $request, Beer $beer)
+    {
+        $validated = $request->validate([
+           'name' => 'required|string|max:255',
+           'average_rating' => 'nullable|numeric|min:0|max:5',
+           'alc_percent' => 'required|numeric|min:0|max:100',
+           'country' => 'required|string|max:255',
+            'type' => 'required|in:Pilsner,Lager,IPA,Stout,Ale,Other',
+            'pitching_type' => 'required|in:Bottomfermented,Topfermented,Spontaneouslyfermented',
+        ]);
+
+        $beer->update($validated);
+
+        return response()->json([
+            'message' => 'Beer updated successfully',
+            'beer' => $beer
+        ]);
+    }
+
+    public function deleteJson(Beer $beer)
+    {
+        $beer->delete();
+
+        return response()->json([
+            'message' => 'Beer deleted successfully'
+        ]);
+    }
+
 }
