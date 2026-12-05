@@ -43,12 +43,12 @@ Route::get('/beers/list',[BeerController::class, 'list'])->name('beer.list');
 
 Route::get('/beers',[BeerController::class, 'indexJson']);
 
-Route::post('/beers',[BeerController::class, 'storeJson'])->name('beers.store');
+Route::post('/beers',[BeerController::class, 'storeJson'])->name('beers.store')->middleware('auth');
 
 Route::get('/beers/{beer}', [BeerController::class, 'showJson']);
 
 Route::get('beer/{beer}/edit', [BeerController::class, 'edit'])->name('beer.edit');
 //Route::get('/beers/{beer}/edit', [BeerController::class, 'editJson']);
-Route::put('/beers/{beer}', [BeerController::class, 'updateJson']);
+Route::put('/beers/{beer}', [BeerController::class, 'updateJson'])->middleware('auth');
 
-Route::delete('/beers/{beer}', [BeerController::class, 'deleteJson']);
+Route::delete('/beers/{beer}', [BeerController::class, 'deleteJson'])->middleware('auth');

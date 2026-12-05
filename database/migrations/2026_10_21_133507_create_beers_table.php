@@ -14,7 +14,6 @@ return new class extends Migration
         Schema::create('beers', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->decimal('average_rating', 3, 2)->nullable();
             $table->decimal('alc_percent', 4, 2);
             $table->string('country');
             $table->enum('type', [
