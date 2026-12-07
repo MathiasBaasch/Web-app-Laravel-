@@ -2,21 +2,16 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Database\Seeder;
 use App\Models\Beer;
 
 class BeerSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        //
         Beer::create([
             'name' => 'Grøn Tuborg',
-            'average_rating' => 4,
             'alc_percent' => 4.6,
             'country' => 'Denmark',
             'type' => 'Pilsner',
@@ -26,7 +21,6 @@ class BeerSeeder extends Seeder
 
         Beer::create([
             'name' => 'Carlsberg Nordic',
-            'average_rating' => 1,
             'alc_percent' => 0,
             'country' => 'Denmark',
             'type' => 'Pilsner',
@@ -36,7 +30,6 @@ class BeerSeeder extends Seeder
 
         Beer::create([
             'name' => 'Guinness',
-            'average_rating' => 3,
             'alc_percent' => 4.2,
             'country' => 'Ireland',
             'type' => 'Stout',
@@ -46,12 +39,59 @@ class BeerSeeder extends Seeder
 
         Beer::create([
            'name' => 'Thisted Bryghus Christmas Ale',
-           'average_rating' => 2,
            'alc_percent' => 5.5,
            'country' => 'Denmark',
            'type' => 'Ale',
            'pitching_type' => 'Topfermented',
            'image_path' => 'beers/jule-oel.jpg',
         ]);
+
+        Beer::create([
+            'name' => 'Skovlyst julebryg mørk gylden ale',
+            'alc_percent' => 5.5,
+            'country' => 'Denmark',
+            'type' => 'Ale',
+            'pitching_type' => 'Topfermented',
+            'image_path' => 'beers/Skovlyst-julebryg.jpg',
+        ]);
+
+        Beer::create([
+            'name' => 'Budweiser',
+            'alc_percent' => 5.0,
+            'country' => 'USA',
+            'type' => 'Lager',
+            'pitching_type' => 'Bottomfermented',
+            'image_path' => 'beers/budweiser.jpg',
+        ]);
+
+        Beer::create([
+            'name' => 'Jacobsen Yakima IPA',
+            'alc_percent' => 6.5,
+            'country' => 'Danmark',
+            'type' => 'IPA',
+            'pitching_type' => 'Topfermented',
+            'image_path' => 'beers/yakima.jpg',
+        ]);
+
+        $images = [
+            'groen-tuborg.jpg',
+            'carlsberg-nordic-pilsner.jpg',
+            'guinness.jpg',
+            'jule-oel.jpg',
+            'Skovlyst-julebryg.jpg',
+            'budweiser.jpg',
+            'yakima.jpg',
+        ];
+
+        foreach ($images as $image) {
+            $source = database_path('seeders/images/' . $image);
+
+            if (file_exists($source)) {
+                Storage::disk('public')->put(
+                    'beers/' . $image,
+                    file_get_contents($source)
+                );
+            }
+        }
     }
 }
