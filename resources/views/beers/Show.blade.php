@@ -17,7 +17,7 @@
             <br>
 
             @auth
-                <button type="button" id="deleteBeer">Delete my review</button>
+                <button type="button" id="deleteReview" style="display: none">Delete my review</button>
             @endauth
 
             <br>

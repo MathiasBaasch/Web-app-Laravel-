@@ -317,7 +317,7 @@ if (updateBeerForm){
         const beerId = document.getElementById("beerId").dataset.beerId;
         const formData = new FormData(updateBeerForm);
 
-        const beerData = Object.fromEntries(formData.entries());
+        const reviewData = Object.fromEntries(formData.entries());
 
         fetch(`/beers/${beerId}`, {
             method: 'PUT',
@@ -326,20 +326,25 @@ if (updateBeerForm){
                 'Accept': 'application/json',
                 'X-CSRF-Token': document.querySelector('input[name="_token"]').value
             },
-            body: JSON.stringify(beerData)
+            body: JSON.stringify(reviewData)
         })
             .then(response => response.json())
             .then(data => {
                 if (data.errors){
                     document.getElementById("error").innerText =
                         Object.values(data.errors).flat().join(", ");
+
+                    document.getElementById("success").innerText = "";
                     return;
                 }
 
                 document.getElementById("error").innerText = "";
                 document.getElementById("success").innerText = data.message;
             })
-            .catch(error => console.error('Error:', error));
+            .catch(error => {
+                console.error('Error:', error);
+                document.getElementById("error").innerText = "Could not update review.";
+            });
     });
 }
 
